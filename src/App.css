@@ -1,0 +1,1231 @@
+*, *::before, *::after {
+  box-sizing: border-box;
+  margin: 0;
+  padding: 0;
+}
+
+body {
+  font-family: system-ui, -apple-system, BlinkMacSystemFont, 'Segoe UI', sans-serif;
+  background: #faf7f2;
+  color: #18181b;
+  min-height: 100vh;
+  -webkit-font-smoothing: antialiased;
+  -moz-osx-font-smoothing: grayscale;
+}
+
+/* ── Dashboard shell ── */
+.dashboard {
+  max-width: 1200px;
+  margin: 0 auto;
+  padding: 44px 24px 80px;
+}
+
+/* ── Header ── */
+header {
+  margin-bottom: 36px;
+}
+
+header h1 {
+  font-size: 2.4rem;
+  font-weight: 900;
+  color: #5b21b6;
+  background: linear-gradient(125deg, #5b21b6 0%, #8b5cf6 100%);
+  -webkit-background-clip: text;
+  -webkit-text-fill-color: transparent;
+  background-clip: text;
+  line-height: 1.1;
+  letter-spacing: -0.03em;
+}
+
+.date-day {
+  font-size: 1.75rem;
+  font-weight: 800;
+  color: #18181b;
+  margin-top: 10px;
+  letter-spacing: -0.02em;
+  line-height: 1.1;
+}
+
+.date-full {
+  font-size: 0.9rem;
+  font-weight: 400;
+  color: #71717a;
+  margin-top: 4px;
+}
+
+/* ── Tab bar (mobile only — hidden on desktop) ── */
+.tab-bar {
+  display: none;
+  gap: 4px;
+  background: #ede8e3;
+  border-radius: 14px;
+  padding: 4px;
+  margin-bottom: 20px;
+}
+
+.tab-btn {
+  flex: 1;
+  padding: 10px 8px;
+  min-height: 44px;
+  border: none;
+  background: none;
+  border-radius: 10px;
+  font-size: 0.88rem;
+  font-weight: 500;
+  color: #52525b;
+  cursor: pointer;
+  transition: background 0.18s, color 0.18s, box-shadow 0.18s;
+  white-space: nowrap;
+}
+
+.tab-btn--active {
+  background: #fff;
+  color: #5b21b6;
+  font-weight: 700;
+  box-shadow: 0 1px 8px rgba(0, 0, 0, 0.1);
+}
+
+/* ── Layout ── */
+.today-section {
+  margin-bottom: 0;
+}
+
+.card--highlights {
+  margin-bottom: 20px;
+}
+
+.card--highlights > h2 {
+  background: linear-gradient(90deg, #f0ebff 0%, #fef9e7 100%);
+  color: #5b21b6;
+}
+
+.highlights-list {
+  list-style: none;
+  display: flex;
+  flex-direction: column;
+  gap: 6px;
+  margin-top: 4px;
+}
+
+.highlight-item {
+  display: flex;
+  align-items: center;
+  gap: 10px;
+  padding: 9px 12px;
+  border-radius: 10px;
+  font-size: 0.88rem;
+  font-weight: 500;
+  line-height: 1.4;
+}
+
+.highlight--warn {
+  background: #fff7ed;
+  border: 1.5px solid #fed7aa;
+  color: #9a3412;
+}
+
+.highlight--event {
+  background: #f5f0ff;
+  border: 1.5px solid #ddd6fe;
+  color: #4c1d95;
+}
+
+.highlight--menu {
+  background: #fef9e7;
+  border: 1.5px solid #fde68a;
+  color: #78350f;
+}
+
+.highlight--special {
+  background: #fdf4ff;
+  border: 1.5px solid #e9d5ff;
+  color: #581c87;
+}
+
+.highlight-icon {
+  font-size: 1rem;
+  flex-shrink: 0;
+  line-height: 1;
+}
+
+.highlight-text {
+  flex: 1;
+  min-width: 0;
+}
+
+.today-wrapper {
+  display: grid;
+  grid-template-columns: 1fr 1fr 1fr;
+  gap: 24px;
+  margin-bottom: 24px;
+}
+
+.top-row {
+  display: grid;
+  grid-template-columns: 1fr 1fr 1fr;
+  gap: 24px;
+  margin-bottom: 24px;
+}
+
+.top-panel {
+  min-width: 0;
+}
+
+/* ── Card ── */
+.card {
+  background: #fff;
+  border-radius: 20px;
+  padding: 24px;
+  box-shadow: 0 2px 8px rgba(0, 0, 0, 0.06), 0 8px 28px rgba(0, 0, 0, 0.07);
+  border: 1px solid rgba(0, 0, 0, 0.04);
+  overflow: hidden;
+}
+
+/* ── Card section header banner ── */
+/* Negative margins let the banner span the full card width edge-to-edge.
+   The card's overflow:hidden clips the banner to the card's rounded corners. */
+.card > h2 {
+  font-size: 0.78rem;
+  font-weight: 800;
+  text-transform: uppercase;
+  letter-spacing: 0.1em;
+  margin: -24px -24px 20px;
+  padding: 12px 20px;
+  display: flex;
+  align-items: center;
+  gap: 7px;
+}
+
+.card--schedule > h2 {
+  background: #f0ebff;
+  color: #6d28d9;
+}
+
+.card--todos > h2 {
+  background: #e0faf5;
+  color: #0f766e;
+}
+
+.card--shopping > h2 {
+  background: #fff3e8;
+  color: #c2410c;
+}
+
+.card--menu > h2 {
+  background: #fef9e7;
+  color: #a16207;
+}
+
+/* ── Schedule nav ── */
+.nav-row {
+  display: flex;
+  align-items: center;
+  gap: 8px;
+  margin-bottom: 6px;
+}
+
+.nav-btn {
+  flex-shrink: 0;
+  background: none;
+  border: 1.5px solid #e4e4e7;
+  border-radius: 9px;
+  font-size: 1.1rem;
+  line-height: 1;
+  padding: 6px 12px;
+  min-height: 36px;
+  cursor: pointer;
+  color: #71717a;
+  transition: background 0.15s, border-color 0.15s, color 0.15s;
+}
+
+.nav-btn:hover {
+  background: #f5f0ff;
+  border-color: #c4b5fd;
+  color: #6d28d9;
+}
+
+.nav-label {
+  flex: 1;
+  min-width: 0;
+  font-size: clamp(0.65rem, 3.2vw, 0.9rem);
+  font-weight: 600;
+  color: #3f3f46;
+  text-align: center;
+  white-space: nowrap;
+  overflow: hidden;
+  text-overflow: ellipsis;
+}
+
+.nav-today {
+  display: flex;
+  justify-content: center;
+  margin-bottom: 16px;
+}
+
+/* ── Shared input row ── */
+.input-row {
+  display: flex;
+  gap: 8px;
+  margin-bottom: 14px;
+}
+
+.input-row--below {
+  margin-top: 14px;
+  margin-bottom: 0;
+}
+
+.input-row input {
+  flex: 1;
+  padding: 9px 12px;
+  min-height: 40px;
+  border: 1.5px solid #e4e4e7;
+  border-radius: 10px;
+  font-size: 0.9rem;
+  outline: none;
+  background: #fff;
+  color: #18181b;
+  transition: border-color 0.2s, box-shadow 0.2s;
+}
+
+.input-row input:focus {
+  border-color: #ea580c;
+  box-shadow: 0 0 0 3px rgba(234, 88, 12, 0.1);
+}
+
+.input-row button {
+  padding: 9px 18px;
+  min-height: 40px;
+  background: #ea580c;
+  color: #fff;
+  border: none;
+  border-radius: 10px;
+  font-size: 0.88rem;
+  font-weight: 700;
+  cursor: pointer;
+  transition: background 0.15s, transform 0.1s;
+  white-space: nowrap;
+  flex-shrink: 0;
+  letter-spacing: 0.01em;
+}
+
+.input-row button:hover {
+  background: #c2410c;
+}
+
+.input-row button:active {
+  transform: scale(0.97);
+}
+
+/* ── Empty state ── */
+.empty-msg {
+  font-size: 0.88rem;
+  color: #a1a1aa;
+  text-align: center;
+  padding: 14px 0 4px;
+  font-style: italic;
+}
+
+/* ── Task list (Todos + Shopping) ── */
+.task-list {
+  list-style: none;
+  display: flex;
+  flex-direction: column;
+  gap: 7px;
+  margin-top: 4px;
+}
+
+.task-list li {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: 8px;
+  padding: 9px 12px;
+  border-radius: 10px;
+  transition: background 0.15s, border-color 0.15s, opacity 0.15s;
+}
+
+/* ── Todos items — teal tint ── */
+.card--todos .task-list li {
+  background: #f8fffe;
+  border: 1.5px solid #d1faf4;
+}
+
+.card--todos .task-list li:hover {
+  background: #f0fdf9;
+  border-color: #99f6e4;
+}
+
+/* ── Shopping items — orange tint ── */
+.card--shopping .task-list li {
+  background: #fffaf7;
+  border: 1.5px solid #ffe4d0;
+}
+
+.card--shopping .task-list li:hover {
+  background: #fff4ed;
+  border-color: #fed7aa;
+}
+
+/* ── Done items — fade the whole row ── */
+.task-list li.done {
+  opacity: 0.6;
+}
+
+.task-list li label {
+  display: flex;
+  align-items: center;
+  gap: 10px;
+  cursor: pointer;
+  flex: 1;
+  font-size: 0.9rem;
+  color: #3f3f46;
+  min-height: 28px;
+}
+
+.task-list li.done label span {
+  text-decoration: line-through;
+  color: #a1a1aa;
+}
+
+.task-list input[type='checkbox'] {
+  accent-color: #0d9488;
+  width: 16px;
+  height: 16px;
+  flex-shrink: 0;
+  cursor: pointer;
+}
+
+/* ── Schedule: Today row ── */
+.nav-today {
+  display: flex;
+  justify-content: center;
+  margin-bottom: 16px;
+}
+
+/* ── Schedule: event list ── */
+.schedule-empty {
+  padding: 20px 0 8px;
+  text-align: center;
+}
+
+.schedule-list {
+  list-style: none;
+  display: flex;
+  flex-direction: column;
+  gap: 7px;
+  margin-top: 4px;
+}
+
+.schedule-item {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: 10px;
+  padding: 11px 12px 11px 14px;
+  background: #fbf9ff;
+  border: 1.5px solid #ede9fe;
+  border-left: 4px solid #c4b5fd;
+  border-radius: 10px;
+  transition: background 0.15s, border-color 0.15s;
+}
+
+.schedule-item:hover {
+  background: #f5f0ff;
+  border-color: #c4b5fd;
+  border-left-color: #7c3aed;
+}
+
+.schedule-item label {
+  display: flex;
+  align-items: center;
+  gap: 10px;
+  cursor: pointer;
+  flex: 1;
+  min-width: 0;
+}
+
+.schedule-item input[type='checkbox'] {
+  accent-color: #7c3aed;
+  width: 15px;
+  height: 15px;
+  flex-shrink: 0;
+  cursor: pointer;
+}
+
+.event-content {
+  display: flex;
+  align-items: baseline;
+  flex-wrap: wrap;
+  gap: 2px;
+  min-width: 0;
+  flex: 1;
+  cursor: pointer;
+}
+
+.event-time {
+  font-size: 0.76rem;
+  font-weight: 800;
+  color: #7c3aed;
+  white-space: nowrap;
+  flex-shrink: 0;
+}
+
+.event-sep {
+  font-size: 0.76rem;
+  color: #c4b5fd;
+  flex-shrink: 0;
+}
+
+.event-text {
+  font-size: 0.9rem;
+  color: #27272a;
+  word-break: break-word;
+  font-weight: 500;
+}
+
+.event-member {
+  font-size: 0.76rem;
+  color: #71717a;
+  font-weight: 500;
+  white-space: nowrap;
+  flex-shrink: 0;
+}
+
+.schedule-item.done .event-time,
+.schedule-item.done .event-text {
+  text-decoration: line-through;
+  color: #a1a1aa;
+}
+
+.schedule-item.done .event-sep {
+  color: #d4d4d8;
+}
+
+/* ── Schedule: two-row event input ── */
+.event-input {
+  display: flex;
+  flex-direction: column;
+  gap: 8px;
+  margin-top: 16px;
+}
+
+.event-input > input {
+  width: 100%;
+  padding: 9px 12px;
+  border: 1.5px solid #e4e4e7;
+  border-radius: 10px;
+  font-size: 0.9rem;
+  outline: none;
+  background: #fff;
+  color: #18181b;
+  transition: border-color 0.2s, box-shadow 0.2s;
+}
+
+.event-input > input:focus {
+  border-color: #7c3aed;
+  box-shadow: 0 0 0 3px rgba(124, 58, 237, 0.1);
+}
+
+.event-input-bottom {
+  display: flex;
+  gap: 8px;
+}
+
+.event-input-bottom input {
+  flex: 1;
+  min-width: 0;
+  padding: 9px 12px;
+  border: 1.5px solid #e4e4e7;
+  border-radius: 10px;
+  font-size: 0.9rem;
+  outline: none;
+  background: #fff;
+  color: #18181b;
+  transition: border-color 0.2s, box-shadow 0.2s;
+}
+
+.event-input-bottom input:focus {
+  border-color: #7c3aed;
+  box-shadow: 0 0 0 3px rgba(124, 58, 237, 0.1);
+}
+
+.event-input-bottom button {
+  flex-shrink: 0;
+  padding: 9px 18px;
+  background: #7c3aed;
+  color: #fff;
+  border: none;
+  border-radius: 10px;
+  font-size: 0.88rem;
+  font-weight: 700;
+  cursor: pointer;
+  transition: background 0.15s, transform 0.1s;
+  white-space: nowrap;
+  letter-spacing: 0.01em;
+}
+
+.event-input-bottom button:hover {
+  background: #6d28d9;
+}
+
+.event-input-bottom button:active {
+  transform: scale(0.97);
+}
+
+.event-select {
+  flex: 1;
+  min-width: 0;
+  padding: 9px 8px;
+  border: 1.5px solid #e4e4e7;
+  border-radius: 10px;
+  font-size: 0.88rem;
+  background: #fff;
+  color: #3f3f46;
+  outline: none;
+  cursor: pointer;
+  transition: border-color 0.2s, box-shadow 0.2s;
+}
+
+.card--schedule .event-select:focus {
+  border-color: #7c3aed;
+  box-shadow: 0 0 0 3px rgba(124, 58, 237, 0.1);
+}
+
+.card--todos .event-select:focus {
+  border-color: #0d9488;
+  box-shadow: 0 0 0 3px rgba(13, 148, 136, 0.1);
+}
+
+/* ── Schedule: Today button ── */
+.today-btn {
+  padding: 5px 14px;
+  min-height: 32px;
+  border: 2px solid #7c3aed;
+  border-radius: 20px;
+  background: none;
+  color: #7c3aed;
+  font-size: 0.76rem;
+  font-weight: 800;
+  cursor: pointer;
+  flex-shrink: 0;
+  transition: background 0.15s, color 0.15s;
+  letter-spacing: 0.04em;
+  text-transform: uppercase;
+}
+
+.today-btn:hover:not(:disabled) {
+  background: #f5f0ff;
+}
+
+.today-btn--active,
+.today-btn:disabled {
+  background: #7c3aed;
+  color: #fff;
+  cursor: default;
+  opacity: 1;
+}
+
+/* ── To-Do: task content ── */
+.task-content {
+  display: flex;
+  align-items: baseline;
+  flex-wrap: wrap;
+  gap: 2px;
+  min-width: 0;
+  flex: 1;
+  cursor: pointer;
+}
+
+.task-text {
+  font-size: 0.9rem;
+  color: #27272a;
+  word-break: break-word;
+  font-weight: 500;
+}
+
+.task-member {
+  font-size: 0.76rem;
+  color: #71717a;
+  font-weight: 500;
+  white-space: nowrap;
+  flex-shrink: 0;
+}
+
+.task-list li.done .task-text,
+.task-list li.done .task-member {
+  text-decoration: line-through;
+  color: #a1a1aa;
+}
+
+/* ── To-Do: two-row input ── */
+.todo-input {
+  display: flex;
+  flex-direction: column;
+  gap: 8px;
+  margin-top: 16px;
+}
+
+.todo-input > input {
+  width: 100%;
+  padding: 9px 12px;
+  border: 1.5px solid #e4e4e7;
+  border-radius: 10px;
+  font-size: 0.9rem;
+  outline: none;
+  background: #fff;
+  color: #18181b;
+  transition: border-color 0.2s, box-shadow 0.2s;
+}
+
+.todo-input > input:focus {
+  border-color: #0d9488;
+  box-shadow: 0 0 0 3px rgba(13, 148, 136, 0.1);
+}
+
+.todo-input-bottom {
+  display: flex;
+  gap: 8px;
+}
+
+.todo-input-bottom button {
+  flex-shrink: 0;
+  padding: 9px 18px;
+  background: #0d9488;
+  color: #fff;
+  border: none;
+  border-radius: 10px;
+  font-size: 0.88rem;
+  font-weight: 700;
+  cursor: pointer;
+  transition: background 0.15s, transform 0.1s;
+  white-space: nowrap;
+  letter-spacing: 0.01em;
+}
+
+.todo-input-bottom button:hover {
+  background: #0f766e;
+}
+
+.todo-input-bottom button:active {
+  transform: scale(0.97);
+}
+
+/* ── Recurrence badge ── */
+.recurrence-badge {
+  display: inline-flex;
+  align-items: center;
+  font-size: 0.6rem;
+  font-weight: 800;
+  border-radius: 5px;
+  padding: 1px 6px;
+  white-space: nowrap;
+  flex-shrink: 0;
+  text-transform: uppercase;
+  letter-spacing: 0.06em;
+  margin-left: 5px;
+}
+
+.card--schedule .recurrence-badge {
+  color: #6d28d9;
+  background: #ede9fe;
+}
+
+.card--todos .recurrence-badge {
+  color: #0f766e;
+  background: #ccfbf1;
+}
+
+/* ── Recurrence select (compact, add forms) ── */
+.recurrence-select {
+  flex-shrink: 0;
+  width: 76px;
+  padding: 9px 4px;
+  border: 1.5px solid #e4e4e7;
+  border-radius: 10px;
+  font-size: 0.82rem;
+  background: #fff;
+  color: #52525b;
+  outline: none;
+  cursor: pointer;
+  transition: border-color 0.2s, box-shadow 0.2s;
+}
+
+.card--schedule .recurrence-select:focus {
+  border-color: #7c3aed;
+  box-shadow: 0 0 0 3px rgba(124, 58, 237, 0.1);
+}
+
+.card--todos .recurrence-select:focus {
+  border-color: #0d9488;
+  box-shadow: 0 0 0 3px rgba(13, 148, 136, 0.1);
+}
+
+/* ── Inline editing (Schedule + To-Dos) ── */
+.inline-edit {
+  flex: 1;
+  min-width: 0;
+  display: flex;
+  flex-direction: column;
+  gap: 6px;
+}
+
+.inline-edit-title {
+  width: 100%;
+}
+
+.inline-edit-bottom {
+  display: flex;
+  gap: 6px;
+  flex-wrap: wrap;
+  align-items: center;
+}
+
+.inline-edit-input {
+  padding: 6px 10px;
+  border: 1.5px solid #d4d4d8;
+  border-radius: 8px;
+  font-size: 0.88rem;
+  outline: none;
+  background: #fff;
+  color: #18181b;
+  min-height: 34px;
+  transition: border-color 0.2s, box-shadow 0.2s;
+}
+
+.card--schedule .inline-edit-input:focus {
+  border-color: #7c3aed;
+  box-shadow: 0 0 0 3px rgba(124, 58, 237, 0.1);
+}
+
+.card--todos .inline-edit-input:focus {
+  border-color: #0d9488;
+  box-shadow: 0 0 0 3px rgba(13, 148, 136, 0.1);
+}
+
+.inline-edit-time {
+  width: 100px;
+  flex-shrink: 0;
+}
+
+.save-btn {
+  padding: 6px 14px;
+  min-height: 32px;
+  color: #fff;
+  border: none;
+  border-radius: 8px;
+  font-size: 0.82rem;
+  font-weight: 700;
+  cursor: pointer;
+  white-space: nowrap;
+  flex-shrink: 0;
+  transition: background 0.15s;
+  letter-spacing: 0.01em;
+}
+
+.card--schedule .save-btn {
+  background: #7c3aed;
+}
+
+.card--schedule .save-btn:hover {
+  background: #6d28d9;
+}
+
+.card--todos .save-btn {
+  background: #0d9488;
+}
+
+.card--todos .save-btn:hover {
+  background: #0f766e;
+}
+
+.cancel-btn {
+  padding: 6px 12px;
+  min-height: 32px;
+  background: none;
+  color: #71717a;
+  border: 1.5px solid #e4e4e7;
+  border-radius: 8px;
+  font-size: 0.82rem;
+  font-weight: 500;
+  cursor: pointer;
+  white-space: nowrap;
+  flex-shrink: 0;
+  transition: background 0.15s, border-color 0.15s;
+}
+
+.cancel-btn:hover {
+  background: #f4f4f5;
+  border-color: #d4d4d8;
+}
+
+.schedule-item.is-editing {
+  align-items: flex-start;
+  background: #f5f0ff;
+  border-color: #c4b5fd;
+  border-left-color: #7c3aed;
+}
+
+.task-list li.is-editing {
+  align-items: flex-start;
+  min-height: auto;
+  padding: 10px 8px;
+  background: #f0fdf9;
+  border-radius: 10px;
+}
+
+/* ── Shopping List ── */
+.shop-category {
+  margin-bottom: 20px;
+}
+
+.shop-category--border {
+  padding-bottom: 20px;
+  border-bottom: 1px solid #f4f4f5;
+}
+
+.shop-heading {
+  font-size: 0.68rem;
+  font-weight: 800;
+  text-transform: uppercase;
+  letter-spacing: 0.1em;
+  color: #ea580c;
+  margin-bottom: 10px;
+}
+
+/* ── Today's Menu (dashboard read-only view) ── */
+.today-menu-list {
+  list-style: none;
+  display: flex;
+  flex-direction: column;
+  gap: 7px;
+  margin-top: 4px;
+}
+
+.today-menu-item {
+  display: flex;
+  flex-direction: column;
+  gap: 4px;
+  padding: 10px 12px;
+  border-radius: 10px;
+  background: #fffdf5;
+  border: 1.5px solid #fde68a;
+  transition: background 0.15s, border-color 0.15s;
+}
+
+.today-menu-item:hover {
+  background: #fefce8;
+  border-color: #fcd34d;
+}
+
+.today-menu-label {
+  font-size: 0.65rem;
+  font-weight: 800;
+  text-transform: uppercase;
+  letter-spacing: 0.1em;
+  color: #a16207;
+}
+
+.today-menu-value {
+  font-size: 0.92rem;
+  font-weight: 500;
+  color: #3f3f46;
+  word-break: break-word;
+}
+
+.today-menu-empty {
+  font-size: 0.88rem;
+  color: #c4b080;
+  font-style: italic;
+}
+
+/* ── Weekly Menu matrix ── */
+.menu-card {
+  overflow: hidden;
+}
+
+.menu-scroll {
+  overflow-x: auto;
+  -webkit-overflow-scrolling: touch;
+  margin: 0 -24px -24px;
+  padding: 0 24px 24px;
+}
+
+.menu-matrix {
+  display: grid;
+  grid-template-columns: max-content repeat(7, minmax(110px, 1fr));
+  gap: 1px;
+  background: #fde68a;
+  border-radius: 10px;
+  overflow: hidden;
+  min-width: 680px;
+}
+
+.matrix-corner {
+  background: #fffdf5;
+}
+
+.matrix-day-header {
+  background: #fffdf5;
+  text-align: center;
+  font-size: 0.68rem;
+  font-weight: 800;
+  text-transform: uppercase;
+  letter-spacing: 0.1em;
+  color: #a16207;
+  padding: 10px 6px;
+}
+
+.matrix-meal-label {
+  background: #fffdf5;
+  display: flex;
+  align-items: flex-start;
+  padding: 12px 16px 12px 14px;
+  font-size: 0.68rem;
+  font-weight: 800;
+  text-transform: uppercase;
+  letter-spacing: 0.08em;
+  color: #92400e;
+  white-space: nowrap;
+}
+
+.matrix-cell {
+  background: #fff;
+  min-height: 62px;
+  padding: 9px 10px;
+  display: flex;
+  align-items: flex-start;
+  gap: 6px;
+  cursor: pointer;
+  transition: background 0.15s;
+}
+
+.matrix-cell.empty:hover {
+  background: #fffdf5;
+}
+
+.matrix-cell.is-editing {
+  background: #fffdf5;
+  cursor: default;
+}
+
+.matrix-cell input {
+  width: 100%;
+  border: none;
+  outline: none;
+  font-size: 0.82rem;
+  background: transparent;
+  color: #18181b;
+  padding: 0;
+}
+
+.matrix-cell input::placeholder {
+  color: #c0b080;
+}
+
+.cell-text {
+  flex: 1;
+  font-size: 0.82rem;
+  color: #3f3f46;
+  word-break: break-word;
+  overflow-wrap: break-word;
+  font-weight: 500;
+}
+
+.cell-placeholder {
+  font-size: 1rem;
+  color: #e5c97a;
+  margin: 0 auto;
+  transition: color 0.15s;
+}
+
+.matrix-cell.empty:hover .cell-placeholder {
+  color: #a16207;
+}
+
+.cell-clear {
+  background: none;
+  border: none;
+  color: #d4c97a;
+  font-size: 1rem;
+  line-height: 1;
+  cursor: pointer;
+  padding: 0 2px;
+  flex-shrink: 0;
+  transition: color 0.15s;
+  opacity: 0;
+}
+
+.matrix-cell.has-value:hover .cell-clear {
+  opacity: 1;
+}
+
+.cell-clear:hover {
+  color: #e53e3e;
+}
+
+/* ── Shared delete button ── */
+.delete-btn {
+  background: none;
+  border: none;
+  color: #d4d4d8;
+  font-size: 1.1rem;
+  cursor: pointer;
+  padding: 2px 6px;
+  line-height: 1;
+  flex-shrink: 0;
+  transition: color 0.15s;
+}
+
+.delete-btn:hover {
+  color: #ef4444;
+}
+
+/* ════════════════════════════════
+   Responsive — tablet (≤ 900px)
+   ════════════════════════════════ */
+@media (max-width: 900px) {
+  .today-wrapper {
+    grid-template-columns: 1fr 1fr;
+  }
+
+  .top-row {
+    grid-template-columns: 1fr 1fr;
+  }
+}
+
+@media (max-width: 680px) {
+  .today-section {
+    display: none;
+  }
+
+  .today-section.active {
+    display: block;
+  }
+
+  .today-wrapper {
+    grid-template-columns: 1fr;
+    margin-bottom: 20px;
+  }
+
+  .card--highlights {
+    margin-bottom: 16px;
+  }
+}
+
+/* ════════════════════════════════
+   Responsive — mobile (≤ 680px)
+   ════════════════════════════════ */
+@media (max-width: 680px) {
+  /* Dashboard spacing */
+  .dashboard {
+    padding: 24px 16px 56px;
+  }
+
+  header {
+    margin-bottom: 20px;
+  }
+
+  header h1 {
+    font-size: 1.8rem;
+  }
+
+  .date-day {
+    font-size: 1.3rem;
+    margin-top: 8px;
+  }
+
+  /* Show tab bar, switch to single-panel layout */
+  .tab-bar {
+    display: flex;
+  }
+
+  .top-row {
+    display: block;
+    margin-bottom: 20px;
+  }
+
+  .top-panel {
+    display: none;
+  }
+
+  .top-panel.active {
+    display: block;
+  }
+
+  /* Cards */
+  .card {
+    padding: 20px 16px;
+  }
+
+  /* Card h2 banner — adjust for mobile card padding */
+  .card > h2 {
+    margin: -20px -16px 16px;
+    padding: 11px 16px;
+  }
+
+  /* Inputs — 16px prevents iOS auto-zoom */
+  .input-row input,
+  .meal-input-row input,
+  .matrix-cell input {
+    font-size: 16px;
+  }
+
+  /* Bigger tap targets */
+  .input-row input,
+  .input-row button,
+  .event-input > input,
+  .event-input-bottom input,
+  .event-input-bottom button,
+  .todo-input > input,
+  .todo-input-bottom button,
+  .event-select,
+  .recurrence-select,
+  .inline-edit-input,
+  .save-btn,
+  .cancel-btn {
+    min-height: 44px;
+  }
+
+  .inline-edit-input {
+    font-size: 16px;
+  }
+
+  .nav-btn {
+    min-height: 44px;
+    padding: 8px 10px;
+    font-size: 1.2rem;
+  }
+
+  .today-btn {
+    min-height: 36px;
+    padding: 6px 16px;
+  }
+
+  .task-list li {
+    min-height: 44px;
+  }
+
+  .task-list li label {
+    min-height: 44px;
+  }
+
+  /* Always show delete/clear controls on touch (no hover) */
+  .cell-clear {
+    opacity: 1;
+  }
+
+  .delete-btn {
+    color: #a1a1aa;
+  }
+
+  /* Empty state */
+  .empty-msg {
+    padding: 20px 0 8px;
+  }
+
+  /* Menu scroll hint */
+  .menu-scroll {
+    margin: 0 -16px -20px;
+    padding: 0 16px 20px;
+  }
+}
